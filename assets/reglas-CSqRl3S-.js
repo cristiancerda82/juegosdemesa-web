@@ -1,0 +1,1 @@
+var e=18e4,t=5e3,n={partidasTerminadas:0,ultimoIntersticial:null};function r(e,t){return t.sinAnuncios||t.enRed&&t.continuacion===`revancha`||e.partidasTerminadas<=2?!1:e.ultimoIntersticial===null||t.ahora-e.ultimoIntersticial>=18e4}function i(e,t,n){return n&&!t&&e>=3}export{i as a,r as i,t as n,n as r,e as t};

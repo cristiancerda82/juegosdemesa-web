@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cómo se juega al Reversi · Juegos de mesa</title>
+    <meta name="description" content="Encierra las fichas del rival entre dos tuyas para voltearlas: gana quien acaba con más fichas de su color.">
+    <link rel="canonical" href="https://juegosdemesa.app/reglas/reversi/">
+    <link rel="alternate" hreflang="es" href="https://juegosdemesa.app/reglas/reversi/">
+    <link rel="alternate" hreflang="en" href="https://juegosdemesa.app/en/rules/reversi/">
+    <link rel="alternate" hreflang="pt" href="https://juegosdemesa.app/pt/regras/reversi/">
+    <link rel="alternate" hreflang="x-default" href="https://juegosdemesa.app/en/rules/reversi/">
+    <meta property="og:title" content="Cómo se juega al Reversi">
+    <meta property="og:description" content="Encierra las fichas del rival entre dos tuyas para voltearlas: gana quien acaba con más fichas de su color.">
+    <meta property="og:url" content="https://juegosdemesa.app/reglas/reversi/">
+    <meta property="og:type" content="article">
+    <link rel="icon" href="../../icono.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../reglas/estilos.css">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Cómo se juega al Reversi","description":"Encierra las fichas del rival entre dos tuyas para voltearlas: gana quien acaba con más fichas de su color.","inLanguage":"es","url":"https://juegosdemesa.app/reglas/reversi/","mainEntityOfPage":"https://juegosdemesa.app/reglas/reversi/","publisher":{"@type":"Organization","name":"Juegos de mesa","url":"https://juegosdemesa.app/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://juegosdemesa.app/"},{"@type":"ListItem","position":2,"name":"Todas las reglas","item":"https://juegosdemesa.app/reglas/"},{"@type":"ListItem","position":3,"name":"Reversi","item":"https://juegosdemesa.app/reglas/reversi/"}]}</script>
+    <style id="svelte-hr19ze">.ejemplo.svelte-hr19ze {margin:10px 0 6px;padding:10px;border-radius:10px;background:rgb(0 0 0 / 0.18);min-width:0;}
+
+  /* Estilos comunes de los ejemplos (los componentes de cada tipo los usan). */.ejemplo.svelte-hr19ze .hueco {width:var(--ancho-carta, 52px);aspect-ratio:100 / 140;flex:none;border-radius:6px;}.ejemplo.svelte-hr19ze .hueco.resaltada {outline:3px solid var(--acento);outline-offset:1px;}.ejemplo.svelte-hr19ze .fila-cartas {display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px;margin:0;padding:0;list-style:none;}.ejemplo.svelte-hr19ze .fila-cartas li {display:flex;flex-direction:column;align-items:center;gap:4px;font-size:0.8rem;font-weight:700;text-align:center;}.ejemplo.svelte-hr19ze .resultado {align-self:center;font-size:1.05rem;font-weight:800;color:var(--acento);}.ejemplo.svelte-hr19ze .nota {margin:8px 0 0;font-size:0.9rem;color:var(--texto-suave);}</style><style id="svelte-6zv5o5">.tablero-ejemplo.svelte-6zv5o5 {display:flex;justify-content:center;}.tablero-ejemplo.svelte-6zv5o5 .tablero {--lado: min(34px, calc(80 * var(--vw) / 7));}.tablero-ejemplo.svelte-6zv5o5 .molino {--lado-molino: min(240px, calc(80 * var(--vw)));}.tablero-ejemplo.reversi.svelte-6zv5o5 .tablero {--lado: min(30px, calc(80 * var(--vw) / 8));}</style><style id="svelte-18q5cze">
+  /* El lado de cada casilla lo fija la mesa con --lado; por defecto, lo que quepa a lo ancho. */.tablero.svelte-18q5cze {--lado-casilla: var(--lado, min(calc(90 * var(--vw) / var(--columnas)), 64px));display:grid;grid-template-columns:repeat(var(--columnas), var(--lado-casilla));grid-template-rows:repeat(var(--filas), var(--lado-casilla));gap:0;padding:calc(var(--lado-casilla) * 0.12);border-radius:calc(var(--lado-casilla) * 0.22);background:repeating-linear-gradient(
+        96deg,
+        rgb(255 255 255 / 0.04) 0 3px,
+        transparent 3px 11px
+      ),
+      linear-gradient(160deg, var(--madera-clara), var(--madera) 55%, var(--madera-oscura));box-shadow:inset 0 2px 0 rgb(255 255 255 / 0.18),
+      inset 0 -3px 0 rgb(0 0 0 / 0.25),
+      var(--sombra-alta);user-select:none;-webkit-user-select:none;
+    /* Las fichas caen desde fuera del tablero: se recortan en el borde de arriba. */overflow:hidden;}.solo-ver.svelte-18q5cze {box-shadow:var(--sombra);}.casilla.svelte-18q5cze {position:relative;display:block;width:var(--lado-casilla);height:var(--lado-casilla);min-height:0;padding:calc(var(--lado-casilla) * 0.1);border:0;border-radius:50%;background:transparent;cursor:default;}
+
+  /* El hueco de cada casilla, como en un tablero de madera taladrado. */.casilla.svelte-18q5cze::before {content:'';position:absolute;inset:calc(var(--lado-casilla) * 0.1);border-radius:50%;background:rgb(0 0 0 / 0.28);box-shadow:inset 0 2px 4px rgb(0 0 0 / 0.5);}
+
+  /* El fondo general de los botones no se aplica: lo que cambia es el hueco. */button.casilla.svelte-18q5cze:hover,
+  button.casilla.svelte-18q5cze:active {background:transparent;}.jugable.svelte-18q5cze {cursor:pointer;}.jugable.svelte-18q5cze::before {background:rgb(255 255 255 / 0.12);box-shadow:inset 0 2px 4px rgb(0 0 0 / 0.4),
+      0 0 0 2px rgb(255 255 255 / 0.35);}.jugable.svelte-18q5cze:hover::before,
+  .jugable.svelte-18q5cze:focus-visible::before {background:rgb(255 255 255 / 0.25);}.casilla.svelte-18q5cze:focus-visible {outline:3px solid var(--acento);outline-offset:-2px;}.pieza.svelte-18q5cze {position:relative;display:block;width:100%;height:100%;z-index:1;}.cae.svelte-18q5cze {
+    animation: svelte-18q5cze-caer var(--duracion-caida) cubic-bezier(0.5, 0, 1, 0.6) both;}.gira.svelte-18q5cze {
+    animation: svelte-18q5cze-girar var(--duracion-caida) ease-out both;}
+
+  @keyframes svelte-18q5cze-girar {
+    from {
+      transform: rotateY(90deg);
+    }
+  }
+
+  /* Casillas cuadradas sobre tapete, con líneas finas entre ellas (Reversi, Damas…). */.cuadros.svelte-18q5cze {padding:calc(var(--lado-casilla) * 0.08);border-radius:8px;background:#1d6b45;gap:1px;grid-template-columns:repeat(var(--columnas), calc(var(--lado-casilla) - 1px));grid-template-rows:repeat(var(--filas), calc(var(--lado-casilla) - 1px));box-shadow:inset 0 0 0 2px #0e3d27,
+      var(--sombra-alta);}.cuadros.svelte-18q5cze .casilla:where(.svelte-18q5cze) {width:100%;height:100%;border-radius:0;padding:9%;background:#23804f;}.cuadros.svelte-18q5cze button.casilla:where(.svelte-18q5cze):hover,
+  .cuadros.svelte-18q5cze button.casilla:where(.svelte-18q5cze):active {background:#23804f;}.cuadros.svelte-18q5cze .casilla:where(.svelte-18q5cze)::before {inset:50%;width:0;height:0;background:transparent;box-shadow:none;}
+
+  /* Las jugables, con el punto clásico en el centro. */.cuadros.svelte-18q5cze .jugable:where(.svelte-18q5cze)::before {inset:auto;left:50%;top:50%;width:22%;height:22%;translate:-50% -50%;background:rgb(0 0 0 / 0.35);box-shadow:none;}.cuadros.svelte-18q5cze .jugable:where(.svelte-18q5cze):hover::before,
+  .cuadros.svelte-18q5cze .jugable:where(.svelte-18q5cze):focus-visible::before {background:rgb(255 255 255 / 0.55);}
+
+  /* Casillas claras y oscuras en tonos de madera (Damas). */.ajedrez.svelte-18q5cze {background:var(--madera-oscura);gap:0;grid-template-columns:repeat(var(--columnas), var(--lado-casilla));grid-template-rows:repeat(var(--filas), var(--lado-casilla));}.ajedrez.svelte-18q5cze .casilla:where(.svelte-18q5cze),
+  .ajedrez.svelte-18q5cze button.casilla:where(.svelte-18q5cze):hover,
+  .ajedrez.svelte-18q5cze button.casilla:where(.svelte-18q5cze):active {background:#e9d2a6;}.ajedrez.svelte-18q5cze .casilla.oscura:where(.svelte-18q5cze),
+  .ajedrez.svelte-18q5cze button.casilla.oscura:where(.svelte-18q5cze):hover,
+  .ajedrez.svelte-18q5cze button.casilla.oscura:where(.svelte-18q5cze):active {background:#9a6a3c;}.ajedrez.svelte-18q5cze .jugable:where(.svelte-18q5cze)::before {background:rgb(255 255 255 / 0.45);}
+
+  /* Con pieza encima, el punto no se vería: la casilla jugable lleva un marco. */.ajedrez.svelte-18q5cze .jugable:where(.svelte-18q5cze):has(.pieza:where(.svelte-18q5cze))::before {inset:0;left:0;top:0;width:auto;height:auto;translate:none;background:transparent;box-shadow:inset 0 0 0 3px rgb(255 255 255 / 0.7);}
+
+  /* La pieza elegida para mover (Ajedrez). */.ajedrez.svelte-18q5cze .casilla.elegida:where(.svelte-18q5cze) {box-shadow:inset 0 0 0 3px var(--acento);}
+
+  /* La última jugada y el rey en jaque (Ajedrez). */.ajedrez.svelte-18q5cze .casilla.resaltada:where(.svelte-18q5cze),
+  .ajedrez.svelte-18q5cze button.casilla.resaltada:where(.svelte-18q5cze):hover {background:#d8c25a;}.ajedrez.svelte-18q5cze .casilla.oscura.resaltada:where(.svelte-18q5cze),
+  .ajedrez.svelte-18q5cze button.casilla.oscura.resaltada:where(.svelte-18q5cze):hover {background:#b39433;}.ajedrez.svelte-18q5cze .casilla.alerta:where(.svelte-18q5cze),
+  .ajedrez.svelte-18q5cze button.casilla.alerta:where(.svelte-18q5cze):hover {background:radial-gradient(circle, #ff5a4a 0 35%, #c0392b 75%);}
+
+  @keyframes svelte-18q5cze-caer {
+    from {
+      translate: 0 calc(-1 * var(--caida) * var(--lado-casilla));
+    }
+  }</style><style id="svelte-18wdvyw">.ficha.svelte-18wdvyw {position:relative;display:block;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 35% 30%, rgb(255 255 255 / 0.55), transparent 32%),
+      radial-gradient(circle at 50% 50%, var(--color-ficha) 55%, color-mix(in srgb, var(--color-ficha) 70%, #000) 100%);box-shadow:inset 0 -3px 4px rgb(0 0 0 / 0.35),
+      0 2px 3px rgb(0 0 0 / 0.4);}
+
+  /* El canto interior, como el de las fichas de verdad. */.ficha.svelte-18wdvyw::before {content:'';position:absolute;inset:14%;border-radius:50%;border:1.5px solid rgb(0 0 0 / 0.14);}.ultima.svelte-18wdvyw::after {content:'';position:absolute;left:50%;top:50%;width:22%;height:22%;translate:-50% -50%;border-radius:50%;background:rgb(255 255 255 / 0.75);}
+
+  /* La corona de las damas: tres puntas en el centro de la ficha. */.corona.svelte-18wdvyw::after {content:'';position:absolute;left:50%;top:50%;width:44%;height:30%;translate:-50% -50%;background:var(--resalte);clip-path:polygon(0 100%, 0 20%, 25% 60%, 50% 0, 75% 60%, 100% 20%, 100% 100%);}.ganadora.svelte-18wdvyw {outline:3px solid var(--resalte);outline-offset:1px;
+    animation: svelte-18wdvyw-brillo 0.9s ease-in-out infinite alternate;}
+
+  @keyframes svelte-18wdvyw-brillo {
+    to {
+      box-shadow:
+        inset 0 -3px 4px rgb(0 0 0 / 0.35),
+        0 0 14px var(--resalte);
+    }
+  }</style>
+  </head>
+  <body>
+    <header class="cabecera">
+      <a class="marca" href="../../">Juegos de mesa</a>
+      <nav class="idiomas" aria-label="Idioma"><span lang="es" aria-current="true">Español</span><a lang="en" hreflang="en" href="../../en/rules/reversi/">English</a><a lang="pt" hreflang="pt" href="../../pt/regras/reversi/">Português</a></nav>
+    </header>
+    <nav class="migas" aria-label="breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../../reglas/">Todas las reglas</a></li><li aria-current="page">Reversi</li></ol></nav>
+    <main>
+      <h1>Cómo se juega al Reversi</h1>
+      <p class="acciones"><a class="boton principal" data-testid="jugar-ahora" href="../../?juego=reversi&amp;idioma=es">Jugar ahora</a> <a class="boton" data-testid="descargar-app" href="https://play.google.com/store/apps/details?id=com.crissdeveloper.juegosdemesa">Descárgala en Google Play</a></p>
+      <!--[-1--><section class="seccion"><!--[0--><h2>El objetivo</h2> <p>Se juega entre dos, uno con fichas negras y otro con blancas, en un tablero de 8 × 8. Empieza con cuatro fichas en el centro y empiezan las negras. Gana quien tiene más fichas de su color cuando ya nadie puede jugar.</p> </section> <!--[-1--><!--[-1--><section class="seccion"><!--[0--><h2>Poner y voltear</h2> <p>En tu turno pones una ficha de tu color de modo que encierre, en línea recta (horizontal, vertical o diagonal), una o más fichas del rival entre la nueva y otra tuya. Todas las fichas encerradas, en todas las direcciones a la vez, se voltean y pasan a ser tuyas.</p> <figure class="ejemplo svelte-hr19ze" data-testid="ejemplo-voltear" aria-label="Las negras ponen en f3 y encierran dos fichas blancas: e3 en horizontal y e4 en diagonal."><!--[4--><div class="tablero-ejemplo svelte-6zv5o5 reversi"><!--[-1--><div class="tablero svelte-18q5cze solo-ver cuadros" role="img" data-testid="tablero-ejemplo" style="--filas: 8; --columnas: 8; --duracion-caida: calc(var(--duracion) * 2.0999999999999996);"><!--[0--><span class="casilla svelte-18q5cze"><!--[-1--></span><!--[0--><span class="casilla svelte-18q5cze oscura"><!--[-1--></span><!--[0--><span class="casilla svelte-18q5cze"><!--[-1--></span><!--[0--><span class="casilla svelte-18q5cze oscura"><!--[-1--></span><!--[0--><span class="casilla svelte-18q5cze"><!--[-1--></span><!--[0--><span class="casilla svelte-18q5cze oscura"><!--[-1--></span><!--[0--><span class="casilla svelte-18q5cze"><!--[-1--></span><!--[0--><span class="casilla svelte-18q5cze oscura"><!--[-1--></span><!--[0--><span class="casilla svelte-18q5cze oscura"><!--[-1--></span><!--[0--><span class="casilla svelte-18q5cze"><!--[-1--></span><!--[0--><span class="casilla svelte-18q5cze oscura"><!--[-1--></span><!--[0--><span class="casilla svelte-18q5cze"><!--[-1--></span><!--[0--><span class="casilla svelte-18q5cze oscura"><!--[-1--></span><!--[0--><span class="casilla svelte-18q5cze"><!--[-1--></span><!--[0--><span class="casilla svelte-18q5cze oscura"><!--[-1--></span><!--[0--><span class="casilla svelte-18q5cze"><!--[-1--></span><!--[0--><span class="casilla svelte-18q5cze"><!--[-1--></span><!--[0--><span class="casilla svelte-18q5cze oscura"><!--[-1--></span><!--[0--><span class="casilla svelte-18q5cze"><!--[-1--></span><!--[0--><span class="casilla svelte-18q5cze oscura"><!--[-1--></span><!--[0--><span class="casilla svelte-18q5cze"><!--[-1--></span><!--[0--><span class="casilla svelte-18q5cze oscura"><!--[-1--></span><!--[0--><span class="casilla svelte-18q5cze"><!--[-1--></span><!--[0--><span class="casilla svelte-18q5cze oscura"><!--[-1--></span><!--[0--><span class="casilla svelte-18q5cze oscura"><!--[-1--></span><!--[0--><span class="casilla svelte-18q5cze"><!--[-1--></span><!--[0--><span class="casilla svelte-18q5cze oscura"><!--[-1--></span><!--[0--><span class="casilla svelte-18q5cze"><!--[1--><span class="pieza svelte-18q5cze"><span class="ficha svelte-18wdvyw" data-color="negra" style="--color-ficha: var(--ficha-negra);"></span></span></span><!--[0--><span class="casilla svelte-18q5cze oscura"><!--[1--><span class="pieza svelte-18q5cze"><span class="ficha svelte-18wdvyw" data-color="blanca" style="--color-ficha: var(--ficha-blanca);"></span></span></span><!--[0--><span class="casilla svelte-18q5cze"><!--[-1--></span><!--[0--><span class="casilla svelte-18q5cze oscura"><!--[-1--></span><!--[0--><span class="casilla svelte-18q5cze"><!--[-1--></span><!--[0--><span class="casilla svelte-18q5cze"><!--[-1--></span><!--[0--><span class="casilla svelte-18q5cze oscura"><!--[-1--></span><!--[0--><span class="casilla svelte-18q5cze"><!--[-1--></span><!--[0--><span class="casilla svelte-18q5cze oscura"><!--[1--><span class="pieza svelte-18q5cze"><span class="ficha svelte-18wdvyw" data-color="negra" style="--color-ficha: var(--ficha-negra);"></span></span></span><!--[0--><span class="casilla svelte-18q5cze"><!--[1--><span class="pieza svelte-18q5cze"><span class="ficha svelte-18wdvyw ganadora" data-color="negra" style="--color-ficha: var(--ficha-negra);"></span></span></span><!--[0--><span class="casilla svelte-18q5cze oscura"><!--[-1--></span><!--[0--><span class="casilla svelte-18q5cze"><!--[-1--></span><!--[0--><span class="casilla svelte-18q5cze oscura"><!--[-1--></span><!--[0--><span class="casilla svelte-18q5cze oscura"><!--[-1--></span><!--[0--><span class="casilla svelte-18q5cze"><!--[-1--></span><!--[0--><span class="casilla svelte-18q5cze oscura"><!--[-1--></span><!--[0--><span class="casilla svelte-18q5cze"><!--[1--><span class="pieza svelte-18q5cze"><span class="ficha svelte-18wdvyw" data-color="negra" style="--color-ficha: var(--ficha-negra);"></span></span></span><!--[0--><span class="casilla svelte-18q5cze oscura"><!--[1--><span class="pieza svelte-18q5cze"><span class="ficha svelte-18wdvyw ganadora" data-color="negra" style="--color-ficha: var(--ficha-negra);"></span></span></span><!--[0--><span class="casilla svelte-18q5cze"><!--[1--><span class="pieza svelte-18q5cze"><span class="ficha svelte-18wdvyw ganadora" data-color="negra" style="--color-ficha: var(--ficha-negra);"></span></span></span><!--[0--><span class="casilla svelte-18q5cze oscura"><!--[-1--></span><!--[0--><span class="casilla svelte-18q5cze"><!--[-1--></span><!--[0--><span class="casilla svelte-18q5cze"><!--[-1--></span><!--[0--><span class="casilla svelte-18q5cze oscura"><!--[-1--></span><!--[0--><span class="casilla svelte-18q5cze"><!--[-1--></span><!--[0--><span class="casilla svelte-18q5cze oscura"><!--[-1--></span><!--[0--><span class="casilla svelte-18q5cze"><!--[-1--></span><!--[0--><span class="casilla svelte-18q5cze oscura"><!--[-1--></span><!--[0--><span class="casilla svelte-18q5cze"><!--[-1--></span><!--[0--><span class="casilla svelte-18q5cze oscura"><!--[-1--></span><!--[0--><span class="casilla svelte-18q5cze oscura"><!--[-1--></span><!--[0--><span class="casilla svelte-18q5cze"><!--[-1--></span><!--[0--><span class="casilla svelte-18q5cze oscura"><!--[-1--></span><!--[0--><span class="casilla svelte-18q5cze"><!--[-1--></span><!--[0--><span class="casilla svelte-18q5cze oscura"><!--[-1--></span><!--[0--><span class="casilla svelte-18q5cze"><!--[-1--></span><!--[0--><span class="casilla svelte-18q5cze oscura"><!--[-1--></span><!--[0--><span class="casilla svelte-18q5cze"><!--[-1--></span></div></div> <p class="nota">Las dos blancas encerradas se voltean a la vez.</p></figure></section> <!--[0--><!--[-1--><section class="seccion"><!--[0--><h2>Pasar y fin</h2> <p>Si no puedes poner en ninguna casilla, pasas y vuelve a jugar el rival. La partida termina cuando ninguno de los dos puede poner, casi siempre con el tablero lleno: se cuentan las fichas.</p> </section> <!--[-1--><!--[-1--><section class="seccion"><!--[0--><h2>En la mesa</h2> <p>Cuando te toca, las casillas donde puedes poner llevan un punto: toca una y las fichas que encierras giran a tu color. El número junto a cada nombre son sus fichas. Si no tienes jugada, pulsa «Pasar».</p> </section> <!--[-1--><!--[-1--><section class="seccion"><!--[0--><h2>Consejos</h2> <p>Las esquinas valen oro: una ficha en una esquina ya no se puede voltear. Evita las casillas pegadas a una esquina libre, que se la regalan al rival.</p><p>Al principio no importa tener muchas fichas: importa tener muchas jugadas y dejar pocas al rival.</p> </section> <!--[-1--><!--[0--><details class="plegada" data-testid="historia" open=""><summary>Un poco de historia</summary> <p>El Reversi se inventó en Inglaterra a finales del siglo XIX y fue muy popular en su época. En los años setenta del siglo XX se volvió a hacer famoso con otro nombre comercial, con la misma posición inicial que se usa aquí. Hoy hay torneos y campeonatos del mundo, y es uno de los primeros juegos de tablero en los que los ordenadores superaron a las personas.</p></details> <!--[-1--> 
+      <p class="acciones"><a class="boton principal" data-testid="jugar-ahora" href="../../?juego=reversi&amp;idioma=es">Jugar ahora</a> <a class="boton" data-testid="descargar-app" href="https://play.google.com/store/apps/details?id=com.crissdeveloper.juegosdemesa">Descárgala en Google Play</a></p>
+    </main>
+    <footer class="pie">
+      <section class="familia"><h2>Otros juegos de la familia: Tablero</h2><ul><li><a href="../../reglas/4-en-raya/">4 en raya</a></li><li><a href="../../reglas/domino/">Dominó</a></li><li><a href="../../reglas/matador/">Matador</a></li><li><a href="../../reglas/tren-mexicano/">Tren mexicano</a></li><li><a href="../../reglas/garrafina/">Garrafina</a></li><li><a href="../../reglas/molino/">Molino</a></li><li><a href="../../reglas/damas/">Damas</a></li><li><a href="../../reglas/backgammon/">Backgammon</a></li><li><a href="../../reglas/plakoto/">Plakoto</a></li><li><a href="../../reglas/fevga/">Fevga</a></li><li><a href="../../reglas/ajedrez/">Ajedrez</a></li></ul></section>
+      <p><a href="../../reglas/" data-testid="todas-las-reglas">Todas las reglas</a></p>
+    </footer>
+  </body>
+</html>

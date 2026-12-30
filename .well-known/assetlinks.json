@@ -1,0 +1,16 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.crissdeveloper.juegosdemesa",
+      "sha256_cert_fingerprints": [
+        "24:F9:FF:19:48:4A:91:AE:A1:52:FE:86:05:92:75:93:8E:5C:EB:53:9E:8C:01:FF:D5:0C:BF:D8:06:34:90:3A",
+        "47:9F:F6:26:A2:31:88:8C:08:56:FD:71:14:4B:21:16:01:CF:C7:01:5D:A3:A9:F2:E6:65:8F:38:D5:E9:75:E1",
+        "09:D0:06:AE:97:17:4D:E6:78:66:5A:FC:E6:FE:2B:2C:F7:37:AF:17:E3:15:B9:45:9B:E8:74:F2:41:05:A2:AB",
+        "1C:DF:56:2C:EB:BE:82:A1:03:53:4E:2B:AA:0E:C4:4A:EE:46:25:BD:66:BB:3C:20:3F:F0:B7:2C:44:A3:A7:13",
+        "25:35:08:8B:38:FC:6B:9B:26:C7:DB:DA:8A:7B:1A:A8:A2:7B:FC:63:EE:B4:DC:3F:35:B3:E6:E2:19:F1:A8:B8"
+      ]
+    }
+  }
+]

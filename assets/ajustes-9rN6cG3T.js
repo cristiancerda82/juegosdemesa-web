@@ -1,0 +1,1 @@
+var e=new URLSearchParams(globalThis.location?.search??``),t=e.get(`semilla`),n=e.has(`rapido`)?.05:1,r=e.has(`atras`),i=e.get(`anuncios`)===`falso`,a=e.has(`salas-web`)||e.has(`rapido`),o=e.get(`recompensa`);export{t as a,a as i,n,r as o,o as r,i as t};

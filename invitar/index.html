@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Enlaces de invitación a una sala (change dominio-propio, design, decisión 2): esta ruta es
+         la única que abre la app Android; en el navegador, pasa al juego con la misma invitación. -->
+    <title>Juegos de mesa · Invitación</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#0f5132" />
+    <link rel="icon" href="../icono.svg" type="image/svg+xml" />
+    <script>
+      location.replace('../' + location.search + location.hash);
+    </script>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+      body {
+        margin: 0;
+        padding: 32px 16px;
+        background: #0f5132;
+        color: #f4f1e6;
+        font:
+          1.1rem/1.6 system-ui,
+          sans-serif;
+        text-align: center;
+      }
+      a {
+        color: #ffd479;
+      }
+    </style>
+  </head>
+  <body>
+    <p><a id="entrar" href="../">Entrar en la sala · Join the room · Entrar na sala</a></p>
+    <script>
+      document.getElementById('entrar').href = '../' + location.search + location.hash;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,1 @@
+export{t as pwa}from"./registro.svelte-C_xeqAQt.js";
