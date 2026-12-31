@@ -1,1 +1,0 @@
-export{t as temas}from"./tema.svelte-Cg989oYQ.js";
